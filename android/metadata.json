@@ -1,0 +1,6 @@
+{
+  "name": "Quiz Master",
+  "description": "Mobile quiz platform for students, instructors, and admins powered by the Quiz Master API.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

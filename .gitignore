@@ -1,0 +1,33 @@
+# ---- Laravel backend -------------------------------------------------------
+backend/vendor/
+backend/node_modules/
+backend/.env
+backend/.env.backup
+backend/.phpunit.result.cache
+backend/storage/*.key
+backend/storage/framework/cache/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+backend/storage/logs/*
+backend/database/*.sqlite
+backend/database/*.sqlite-journal
+backend/bootstrap/cache/*.php
+
+# ---- Android app -----------------------------------------------------------
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+android/captures/
+android/.externalNativeBuild/
+android/.cxx/
+*.iml
+*.hprof
+*.apk
+*.aab
+
+# ---- Editors and OS --------------------------------------------------------
+.DS_Store
+Thumbs.db
+.vscode/

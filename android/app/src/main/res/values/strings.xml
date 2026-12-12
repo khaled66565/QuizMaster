@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Quiz Master</string>
+    <string name="cd_auth_hero">Quiz Master university assessment illustration</string>
+    <string name="cd_empty_state">Empty workspace illustration</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_copy_code">Copy course join code</string>
+    <string name="cd_server_settings">Configure API server URL</string>
+    <string name="cd_delete_question">Delete question</string>
+    <string name="cd_export_csv">Export quiz results as CSV</string>
+    <string name="cd_refresh">Refresh</string>
+    <string name="cd_toggle_password">Toggle password visibility</string>
+</resources>

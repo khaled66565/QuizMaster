@@ -1,0 +1,97 @@
+erDiagram
+    USERS ||--o{ COURSES : "teaches (instructor_id)"
+    USERS ||--o{ ENROLLMENTS : "joins"
+    USERS ||--o{ ATTEMPTS : "takes"
+    COURSES ||--o{ ENROLLMENTS : "has"
+    COURSES ||--o{ QUIZZES : "contains"
+    QUIZZES ||--o{ QUESTIONS : "contains"
+    QUIZZES ||--o{ ATTEMPTS : "is taken in"
+    QUESTIONS ||--o{ OPTIONS : "offers"
+    QUESTIONS ||--o{ ATTEMPT_ANSWERS : "is answered in"
+    OPTIONS ||--o{ ATTEMPT_ANSWERS : "chosen as"
+    ATTEMPTS ||--o{ ATTEMPT_ANSWERS : "records"
+
+    USERS {
+        int id PK
+        string name
+        string email UK
+        string password "bcrypt hash"
+        enum role "student | instructor | admin"
+        timestamp email_verified_at
+        timestamp created_at
+    }
+
+    COURSES {
+        int id PK
+        int instructor_id FK "users.id"
+        string title
+        string code UK
+        text description
+        string join_code UK "6 characters"
+        bool is_active
+    }
+
+    ENROLLMENTS {
+        int id PK
+        int course_id FK "courses.id"
+        int user_id FK "users.id"
+        timestamp joined_at
+    }
+
+    QUIZZES {
+        int id PK
+        int course_id FK "courses.id"
+        int created_by FK "users.id"
+        string title
+        text description
+        int time_limit_minutes "1..180"
+        timestamp start_at
+        timestamp end_at
+        int max_attempts "default 1"
+        bool shuffle_questions
+        bool shuffle_options
+        bool is_published
+    }
+
+    QUESTIONS {
+        int id PK
+        int quiz_id FK "quizzes.id"
+        enum type "mcq | true_false"
+        text text
+        int points
+        int position
+    }
+
+    OPTIONS {
+        int id PK
+        int question_id FK "questions.id"
+        string text
+        bool is_correct
+        int position
+    }
+
+    ATTEMPTS {
+        int id PK
+        int quiz_id FK "quizzes.id"
+        int user_id FK "users.id"
+        timestamp started_at
+        timestamp expires_at "server deadline"
+        timestamp submitted_at
+        enum status "in_progress | submitted | expired"
+        int score
+        int total_points
+        decimal percentage
+        int time_taken_seconds
+        bool auto_submitted
+    }
+
+    ATTEMPT_ANSWERS {
+        int id PK
+        int attempt_id FK "attempts.id"
+        int question_id FK "questions.id"
+        int option_id FK "options.id"
+        int position "frozen question order"
+        json option_order "frozen option order"
+        bool is_correct
+        int points_awarded
+    }
